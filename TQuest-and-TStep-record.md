@@ -1,4 +1,4 @@
-The library rests mainly on two records: `TQuest` and `TStep`, which are defined in the `backend/quest.simba` file. 
+The library rests on the shoulders of its two main records: `TQuest` and `TStep`, which are defined in the `backend/quest.simba` file. 
 
 The `TStep` type contains all information that a step might possibly need to be solved. Firstly, it has an attribute `step_type` which is one of the pre-defined step types. All step types will be explained later, but you can imagine that different step types require different info to be solved. E.g. a `INTERACT_NPC` type step needs an `NPC_name` to be solved and an action to perform on that NPC, whereas a walk-to step requires a coordinate to be solved. 
 Each function type has a corresponding setup function, which returns a step of that type. For example, the function call `SetupInteractNPCStep('Talk to Lumbridge Cook', 'Cook', 'Talk-to')` will return a `TStep` variable. This can then be solved using the corresponding `SolveInteractNPCStep` procedure, which will walk you to the NPC named 'Cook' that is nearest to your current position and perform the right click 'Talk-to' option. 
