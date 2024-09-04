@@ -1,2 +1,0 @@
-# Solving Quests with WaspQuest
-
