@@ -1,1 +1,1 @@
-# Solving quests with WaspQuest
+Making quests with WaspQuests is simple if you understand all the step types. After that, it's a matter of piecing a quest together and setting it up in the right way. This page will explain exactly how to do that and how to add your quests to the QuestLauncher
