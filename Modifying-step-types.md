@@ -7,7 +7,7 @@ Modifiers are functions you can call on a `TStep` type that will change it's beh
 
 * `TStep.CustomizeNPC`
   * What does it do: It uses a user specified `TRSNPCV2` for the NPC related steps, rather than an NPC from the database.
-  * Works on step types: `INTERACT_NPC`, `KILL``, 'USE_ON_NPC'
+  * Works on step types: `INTERACT_NPC`, `KILL`, 'USE_ON_NPC'
   * Parameters: `npc: TRSNPCV2`
   * When to use: whenever the database doesn't include the NPC, or the coordinates or wander range are not properly setup. Or perhaps if there are many NPC's in the area and you need to use colors to find the right one.
 * `TStep.CustomizeObject`
