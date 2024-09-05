@@ -1,4 +1,5 @@
 ### [Home](Home)
 ### [TQuest and TStep record](TQuest-and-TStep-record)
 ### [Step types and how to use them](Step-types-and-how-to-use-them)
+### [Modifying step types](Modifying-step-types)
 ### [Solving quests with WaspQuest](Solving-quests-with-WaspQuest)
