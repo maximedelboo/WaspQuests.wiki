@@ -7,7 +7,29 @@ Modifiers are functions you can call on a `TStep` type that will change it's beh
 
 * `TStep.CustomizeNPC`
   * What does it do: It uses a user specified `TRSNPCV2` for the NPC related steps, rather than an NPC from the database.
-  * Works on step types: `INTERACT_OBJECT`, `KILL`
+  * Works on step types: `INTERACT_NPC`, `KILL``, 'USE_ON_NPC'
   * Parameters: `npc: TRSNPCV2`
   * When to use: whenever the database doesn't include the NPC, or the coordinates or wander range are not properly setup. Or perhaps if there are many NPC's in the area and you need to use colors to find the right one.
+* `TStep.CustomizeObject`
+  * What does it do: It uses a user specified `TRSObjectV2` for the object related steps, rather than an object from the database.
+  * Works on step types: `INTERACT_OBJECT`
+  * Parameters: `object: TRSObjectV2`
+  * When to use: whenever the database doesn't have the object you want. Happens pretty often in quests, for any 'non-static' object like a lever that can be in two positions or a door that cannot be opened or closed.
+* `TStep.CustomizeColor`
+  * What does it do: It uses a user specified color whenever interacting with an object or NPC.
+  * Works on step types: `INTERACT_NPC`, `KILL`, `INTERACT_OBJECT`, 'USE_ON_NPC'
+  * Parameters: `colorarray: TCTS2ColorArray`
+  * When to use: Useful when using NPC's or objects that are in the database but the color information on them is really bad.
+* `TStep.CustomWaitTile`
+  * What does it do: Waits until reaching a specified range around a specified coordinate. Step will be a success when reaching it and failure when not reaching it.
+  * Works on step types: `INTERACT_NPC`, `CLICK_TILE`, `INTERACT_OBJECT`, 'USE_ON_NPC', `WALK`, `CONVERSATION`
+  * Parameters: `coord: TPoint; waitRange: Integer = 5`
+  * When to use: Whenever you want to be sure that you have reached a certain spot after a step. Whenever you can: use this! It will make your script a lot more robust!
+* `TStep.CustomWaitItem`
+  * What does it do: Waits until you have a certain item in your inventory.Step will be a success when obtaining it and failure when not obtaining it.
+  * Works on step types: `INTERACT_NPC`, `KILL`, `INTERACT_OBJECT`, 'INTERACT_INVENTORY', `CONVERSATION`, `QUERY`, `COMBINE`, `WAIT`, `CLICK_TILE`, `USE_ONE_NPC`, `CUSTOM`
+  * Parameters: `item: TRSItem; maxTime: Integer = 5000`
+  * When to use: Makes obtaining items at any part in the quest more robust. Works on almost any step, except the ones that have this functionality by default, like a `LOOT` step.
+
+
 
